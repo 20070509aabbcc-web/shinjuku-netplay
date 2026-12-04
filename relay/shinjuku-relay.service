@@ -1,0 +1,13 @@
+[Unit]
+Description=Shinjuku Showdown netplay relay
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/shinjuku-relay/relay.py 42069
+Restart=always
+RestartSec=3
+User=nobody
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
